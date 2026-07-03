@@ -4,7 +4,7 @@
 妙笔生花 · ArtiPen — 多平台文章编排引擎
 """
 
-__version__ = "1.2.0"
+__version__ = "1.3.0"
 __author__ = "AtomCollide-智械工坊"
 
 from .platform_adapter import adapt_to_platform, adapt_to_all
@@ -13,6 +13,7 @@ from .style_config import StyleConfig
 from .topic_intelligence import generate_topic_brief, rank_topics, score_topic
 from .longform_writer import build_longform_plan, render_plan_markdown
 from .research_brief import build_research_brief, render_research_brief_markdown
+from .schema_edge_guard import schema_const_to_literal_hint, validate_iso_date
 
 __all__ = [
     "adapt_to_platform",
@@ -27,4 +28,6 @@ __all__ = [
     "render_plan_markdown",
     "build_research_brief",
     "render_research_brief_markdown",
+    "schema_const_to_literal_hint",
+    "validate_iso_date",
 ]

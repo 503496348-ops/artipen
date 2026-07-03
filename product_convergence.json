@@ -1,0 +1,18 @@
+{
+  "repo": "artipen",
+  "entrypoints": [
+    "artipen/cli.py"
+  ],
+  "smoke_targets": [
+    "artipen/schema_edge_guard.py",
+    "scripts/product_convergence_gate.py"
+  ],
+  "known_external_reference_files": [
+    "modules/structured_output/README.md",
+    "modules/structured_output/output_validator.py",
+    "modules/structured_output/schema_prompts.py",
+    "modules/structured_output/structured_generator.py",
+    "scripts/product_convergence_gate.py"
+  ],
+  "policy": "External/fusion references are allowed only when explicitly reviewed here; new fusion work must add a smoke target or entrypoint wiring."
+}
