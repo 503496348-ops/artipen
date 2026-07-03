@@ -3,7 +3,7 @@ authors:
   - AtomCollide-智械工坊团队
 name: artipen
 description: "内容生产全链路引擎。热点选题+研究证据包+公众号长文规划+公众号HTML/小红书/知乎/掘金多平台编排+AI味检测。当需要从选题到发布完整生产内容时使用。"
-version: 1.2.0
+version: 1.3.0
 triggers:
   - 公众号排版
   - 小红书图片
@@ -188,3 +188,8 @@ minimal / magazine / tech / handdrawn / corporate / playful / vintage / neon / p
 
 - 妙笔生花新增演示稿内容加厚器：将文章观点扩展为可用于 PPT 的多模块 slide outline。
 
+
+## 2026-07-03 运行时增强
+
+- 新增结构化输出边界校验：const 归一化为单值枚举，并严格拒绝非法 ISO 日期。
+- 验证：新增模块通过 py_compile 和定向 pytest，代码不依赖外部服务。
