@@ -84,6 +84,36 @@ _CFG_VALUE_RULES = {
 }
 
 
+# --- _ensure_json_quoted (inspired by outlines dsl._ensure_json_quoted) ---
+# In JSON every object key must be a double-quoted string.  When generating
+# constrained output (regex / EBNF), non-string key types (int, float, bool)
+# must still produce quoted strings.  This helper wraps bare type-patterns in
+# literal quote characters so the generated grammar always emits valid JSON.
+
+_SELF_QUOTED_RULES = {"STRING"}  # STRING already includes its own quotes
+
+
+def _ensure_json_quoted_rule(rule_name: str, quote: bool = False) -> str:
+    """Return *rule_name*, optionally wrapping it in literal quotes.
+
+    When *quote* is True the returned fragment matches ``"`` + rule + ``"`` so
+    that even numeric / boolean types produce a quoted JSON key.  STRING is
+    excluded because its own definition already includes the surrounding
+    quotes.
+    """
+    if not quote or rule_name in _SELF_QUOTED_RULES:
+        return rule_name
+    return f'QUOTED_{rule_name}'
+
+
+def _quoted_rule_declarations() -> list[str]:
+    """EBNF rules that wrap primitive types in literal double-quote chars."""
+    quoted = []
+    for rule in ("INTEGER", "NUMBER", "BOOLEAN"):
+        quoted.append(f'QUOTED_{rule} ::= "\\"" {rule} "\\""')
+    return quoted
+
+
 def compile_json_cfg(fields: Iterable[FieldSpec]) -> str:
     """Compile a field contract into portable EBNF for constrained decoders.
 
@@ -111,6 +141,8 @@ def compile_json_cfg(fields: Iterable[FieldSpec]) -> str:
     for spec in specs:
         value_rule = _CFG_VALUE_RULES.get(spec.type, "JSON_VALUE")
         lines.append(f'{spec.name}_member ::= \'"{spec.name}"\' ws ":" ws {value_rule}')
+    # --- dict-key quoting: emit QUOTED_* rules so non-string keys are valid JSON ---
+    lines.extend(_quoted_rule_declarations())
     return "\n".join(lines)
 
 
