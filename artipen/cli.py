@@ -55,6 +55,9 @@ def main():
     parser.add_argument("--research-brief", action="store_true", help="生成深度研究证据包")
     parser.add_argument("--subject", help="研究对象/文章主题")
     parser.add_argument("--format", choices=["json", "text"], default="text", help="输出格式")
+    parser.add_argument("--cover", action="store_true", help="生成封面图 prompt（assets/cover.txt）")
+    parser.add_argument("--illustrations", action="store_true", help="生成章节配图 prompts（assets/illustrations/）")
+    parser.add_argument("--infographic", action="store_true", help="生成信息图 prompt（assets/infographic.txt）")
 
     args = parser.parse_args()
 
@@ -162,6 +165,49 @@ def main():
 
     output_dir = Path(args.output)
     output_dir.mkdir(parents=True, exist_ok=True)
+
+    # 仅配图模式：生成 cover / illustrations / infographic prompts
+    if args.cover or args.illustrations or args.infographic:
+        assets = output_dir / "assets"
+        assets.mkdir(parents=True, exist_ok=True)
+        title = analysis.title or input_path.stem
+        keywords = ", ".join(analysis.keywords[:8]) if analysis.keywords else title
+        if args.cover:
+            cover_prompt = (
+                f"Create a professional widescreen cover image for an article titled '{title}'. "
+                f"Keywords: {keywords}. Style: clean modern editorial, high contrast, no text overflow, "
+                f"mood={config.cover_mood}, palette={config.cover_palette}, rendering={config.cover_rendering}."
+            )
+            (assets / "cover.txt").write_text(cover_prompt, encoding="utf-8")
+            print(f"✅ 封面 prompt: {assets / 'cover.txt'}")
+        if args.illustrations:
+            illu_dir = assets / "illustrations"
+            illu_dir.mkdir(parents=True, exist_ok=True)
+            positions = analysis.illustration_positions or list(range(min(3, max(1, len(analysis.sections)))))
+            for idx, pos in enumerate(positions[:8], start=1):
+                section = analysis.sections[pos] if pos < len(analysis.sections) else None
+                sec_title = getattr(section, "title", f"section-{pos}") if section else f"section-{pos}"
+                illu_type = getattr(section, "illustration_type", "concept") if section else "concept"
+                body = (
+                    f"Illustration {idx} for '{title}' — section '{sec_title}'. "
+                    f"Type: {illu_type}. Keywords: {keywords}. Clean vector-friendly composition, no watermarks."
+                )
+                (illu_dir / f"{idx:02d}_{illu_type or 'concept'}.txt").write_text(body, encoding="utf-8")
+            print(f"✅ 配图 prompts: {illu_dir}/ ({min(8, len(positions))}张)")
+        if args.infographic:
+            layout = getattr(config, "infographic_layout", "hierarchy")
+            style = getattr(config, "infographic_style", "minimal")
+            data_pts = ", ".join(analysis.data_points[:8]) if getattr(analysis, "data_points", None) else keywords
+            info_prompt = (
+                f"Infographic for '{title}'. Layout={layout}, style={style}. "
+                f"Data points: {data_pts}. Single-page readable hierarchy, Chinese-friendly labels, high clarity."
+            )
+            (assets / "infographic.txt").write_text(info_prompt, encoding="utf-8")
+            print(f"✅ 信息图 prompt: {assets / 'infographic.txt'}")
+        # 若未同时指定平台适配，配图模式直接返回
+        if not args.platforms and not args.platform:
+            print(f"\n📊 内容分析: {title} | 字数 {analysis.total_words} | 章节 {len(analysis.sections)}")
+            return
 
     if args.platforms:
         platforms = [p.strip() for p in args.platforms.split(",")]
