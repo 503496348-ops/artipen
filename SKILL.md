@@ -28,6 +28,14 @@ authors:
 
 ## 能力总览
 
+## 快速开始
+
+```bash
+python3 artipen/cli.py --help
+python3 scripts/cli.py --help
+```
+
+
 | 能力 | 说明 | 来源 |
 |------|------|------|
 | 多平台排版 | 公众号/小红书/知乎/掘金自动适配 |
