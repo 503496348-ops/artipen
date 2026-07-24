@@ -5,23 +5,25 @@ license: MIT
 metadata:
   author: AtomCollide-智械工坊团队
   version: 1.3.0
-triggers:
-  - 公众号排版
-  - 小红书图片
-  - 知乎文章
-  - 掘金文章
-  - 文章编排
-  - 热点选题
-  - 长文规划
-  - 研究证据包
-  - 多平台发布
-  - 妙笔生花
-  - artipen
 ---
 authors:
   - AtomCollide-智械工坊团队
 
 # 妙笔生花 · ArtiPen
+
+## 触发条件
+
+- 公众号排版
+- 小红书图片
+- 知乎文章
+- 掘金文章
+- 文章编排
+- 热点选题
+- 长文规划
+- 研究证据包
+- 多平台发布
+- 妙笔生花
+- artipen
 
 > 📖 详细文档见 `references/` 目录
 
