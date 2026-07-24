@@ -1,9 +1,10 @@
 ---
-authors:
-  - AtomCollide-智械工坊团队
 name: artipen
 description: "内容生产全链路引擎。热点选题+研究证据包+公众号长文规划+公众号HTML/小红书/知乎/掘金多平台编排+AI味检测。当需要从选题到发布完整生产内容时使用。"
-version: 1.3.0
+license: MIT
+metadata:
+  author: AtomCollide-智械工坊团队
+  version: 1.3.0
 triggers:
   - 公众号排版
   - 小红书图片
